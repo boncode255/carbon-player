@@ -1,0 +1,24 @@
+{
+  "name": "carbon-player",
+  "version": "1.0.0",
+  "description": "A polished desktop media player for music and video.",
+  "author": "boncode255",
+  "license": "MIT",
+  "main": "src/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "start": "npm run build && electron .",
+    "build": "vite build",
+    "test": "node --test tests/*.test.mjs",
+    "dist": "npm run build && electron-builder --config electron-builder.yml",
+    "dist:win": "npm run build && electron-builder --win --x64 --config electron-builder.yml"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "cross-env": "^7.0.3",
+    "electron": "^38.2.2",
+    "electron-builder": "^26.0.12",
+    "vite": "^7.1.7",
+    "wait-on": "^8.0.5"
+  }
+}

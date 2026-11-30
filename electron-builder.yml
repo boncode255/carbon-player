@@ -3,7 +3,8 @@ productName: CARBON PLAYER
 artifactName: CARBON-PLAYER-${arch}.${ext}
 files:
   - dist/**
-  - dist-electron/**
+  - src/main.cjs
+  - src/preload.cjs
   - package.json
 extraResources:
   - from: resources/binaries
@@ -18,7 +19,6 @@ win:
     - target: portable
       arch:
         - x64
-  icon: resources/icons/app.ico
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true

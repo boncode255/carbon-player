@@ -1,10 +1,10 @@
 # CARBON PLAYER binaries
 
-Production builds should place Windows x64 binaries here:
+Production builds may place Windows x64 helper binaries here:
 
 - mpv.exe
 - mpv.com (optional)
 - ffmpeg.exe
 - ffprobe.exe
 
-The repository intentionally contains no binary media or copyrighted media. Redistribute mpv and FFmpeg only under the terms of their respective licenses and include required license notices.
+No helper binaries are bundled with the source repository. Redistribute third-party binaries only under their respective licenses and include required notices.
