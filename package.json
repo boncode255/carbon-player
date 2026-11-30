@@ -1,24 +1,43 @@
 {
-  "name": "carbon-player",
-  "version": "1.0.0",
-  "description": "A polished desktop media player for music and video.",
-  "author": "boncode255",
-  "license": "MIT",
-  "main": "src/main.cjs",
+  "name": "react-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
   "scripts": {
-    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
-    "start": "npm run build && electron .",
+    "dev": "tsx server.ts",
+    "start": "tsx server.ts",
     "build": "vite build",
-    "test": "node --test tests/*.test.mjs",
-    "dist": "npm run build && electron-builder --config electron-builder.yml",
-    "dist:win": "npm run build && electron-builder --win --x64 --config electron-builder.yml"
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "electron:dev": "concurrently \"vite\" \"electron electron/main/index.ts\"",
+    "dist:win": "vite build && electron-builder --win --x64 --config electron-builder.yml"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/multer": "^2.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "multer": "^2.5.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0",
+    "vitest": "^5.1.2"
   },
   "devDependencies": {
-    "concurrently": "^9.2.1",
-    "cross-env": "^7.0.3",
-    "electron": "^38.2.2",
-    "electron-builder": "^26.0.12",
-    "vite": "^7.1.7",
-    "wait-on": "^8.0.5"
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "@types/express": "^4.17.21"
   }
 }

@@ -2,56 +2,46 @@
 
 **Your Music. Your Movies. Your World.**
 
-CARBON PLAYER is a desktop audio and video player built with Electron and Vite. It provides a dark, native-feeling interface, an in-app playlist, drag-and-drop playback, seek and volume controls, speed selection, fullscreen, keyboard shortcuts, and Windows NSIS/portable packaging.
+CARBON PLAYER is a dark-themed audio and video multimedia player designed for local libraries, lossless music playback, multi-track cinema viewing, synchronized lyrics, and 10-band parametric audio equalization.
 
-## Features
+## Key Capabilities
 
-- Open one or many audio/video files
-- Drag and drop files into the player
-- MP3, WAV, FLAC, AAC, OGG, M4A, OPUS
-- MP4, M4V, MOV, WebM, MKV, AVI (format support depends on the Electron/Chromium codec build)
-- Playlist with previous, next, and automatic next-track playback
-- Seek bar, volume, playback speed, and fullscreen
-- Native `File > Open media` menu and keyboard shortcuts
-- Windows NSIS installer and portable executable output
+- **Broad Audio & Video Support**: Indexes and plays MP3, FLAC, WAV, OGG, OPUS, M4A, AAC, MP4, MKV, WebM, MOV, AVI, WMV, TS, and additional FFmpeg/libmpv-supported formats.
+- **Audio Engine & 10-Band Equalizer**: Real-time 10-band EQ (`31Hz`–`16KHz`) with Preamp, 10 presets (`Flat`, `Rock`, `Pop`, `Jazz`, `Classical`, `Electronic`, `Bass Boost`, `Treble Boost`, `Vocal`, `Custom`), loudness normalization, crossfade, gapless transitions, and live FFT spectrum visualization.
+- **Cinema Video Player**: Windowed, Borderless Theater, and Fullscreen playback; `0.25x`–`2x` speed control; frame stepping; multi-audio track switching; embedded & external subtitle support (`.srt`, `.ass`, `.ssa`, `.sub`, `.vtt`) with delay/size/color customization; aspect ratio & zoom/crop controls; Picture-in-Picture; frame screenshot capture; and automatic resume-from-position.
+- **Synchronized Lyrics & Media Inspector**: `.lrc` time-synced highlighting, click-to-seek, auto-scroll with manual scroll override, inline lyrics editor, and FFprobe stream specs.
+- **SQLite Library & Playlists**: Persistent local indexing via SQLite, smart playlists (`Recently Played`, `Recently Added`, `Most Played`, `Favorites`, `Never Played`), custom playlists with reordering, and `M3U` / `M3U8` / `PLS` import & export.
+- **Windows Desktop Architecture**: Includes Electron main/preload/IPC architecture (`electron/`), `libmpv` JSON IPC controller (`electron/main/mpvController.ts`), and `electron-builder.yml` for Windows 10/11 x64 NSIS and Portable builds.
 
-## Requirements
-
-- Windows 10/11 recommended
-- Node.js 20 or newer
-- npm
-
-## Run locally
+## Running Locally (Web + FFmpeg Runtime)
 
 ```bash
 npm install
 npm run dev
 ```
 
-For a normal packaged-style local launch:
+Open `http://localhost:3000`.
 
-```bash
-npm start
-```
-
-## Build the Windows app
-
-```bash
-npm run dist:win
-```
-
-Installers and executables are written to the `release/` directory.
-
-## Tests
+## Running Tests
 
 ```bash
 npm test
+npm run lint
+npm run build
 ```
 
-## Supported media
+## Building the Windows x64 Installer & Portable Executable
 
-CARBON PLAYER uses Electron's Chromium HTML media element. Widely supported formats such as MP3, AAC, MP4, and WebM work directly. Proprietary or uncommon codecs may require system support or additional playback components. The repository does not bundle copyrighted media or third-party binary executables.
+To build `CARBON-PLAYER-Setup.exe` and `CARBON-PLAYER-Portable.exe` on a Windows 10/11 x64 build machine:
 
-## License
+1. Install desktop packaging dependencies on the Windows build host:
+   ```bash
+   npm install --save-dev electron electron-builder concurrently
+   ```
+2. Place `mpv.exe`, `ffmpeg.exe`, `ffprobe.exe`, and `resources/icons/carbon-player.ico` into `resources/binaries/win-x64/`.
+3. Build the Windows distributables:
+   ```bash
+   npm run dist:win
+   ```
 
-MIT. See [LICENSE](LICENSE).
+Artifacts will be generated inside `release/`.

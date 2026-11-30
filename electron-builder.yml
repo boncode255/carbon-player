@@ -1,16 +1,24 @@
-appId: com.carbonplayer.app
+appId: com.carbonplayer.desktop
 productName: CARBON PLAYER
-artifactName: CARBON-PLAYER-${arch}.${ext}
+copyright: Copyright © 2026 CARBON PLAYER Contributors
+directories:
+  output: release
+  buildResources: resources/icons
 files:
-  - dist/**
-  - src/main.cjs
-  - src/preload.cjs
+  - dist/**/*
+  - electron/**/*
+  - src/database/**/*
+  - src/services/**/*
+  - src/utils/**/*
+  - src/types/**/*
   - package.json
 extraResources:
-  - from: resources/binaries
+  - from: resources/binaries/win-x64
     to: binaries
     filter:
       - "**/*"
+  - from: resources/images
+    to: images
 win:
   target:
     - target: nsis
@@ -19,11 +27,38 @@ win:
     - target: portable
       arch:
         - x64
+  icon: resources/icons/carbon-player.ico
+  artifactName: CARBON-PLAYER-${version}-win-${arch}.${ext}
 nsis:
   oneClick: false
+  perMachine: false
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  perMachine: false
+  shortcutName: CARBON PLAYER
+  uninstallDisplayName: CARBON PLAYER
+  deleteAppDataOnUninstall: false
+  artifactName: CARBON-PLAYER-Setup-${version}.exe
 portable:
-  artifactName: CARBON-PLAYER-Portable-${arch}.${ext}
+  artifactName: CARBON-PLAYER-Portable-${version}.exe
+fileAssociations:
+  - ext: mp3
+    name: MP3 Audio
+  - ext: flac
+    name: FLAC Audio
+  - ext: wav
+    name: WAV Audio
+  - ext: ogg
+    name: OGG Audio
+  - ext: opus
+    name: Opus Audio
+  - ext: m4a
+    name: M4A Audio
+  - ext: mp4
+    name: MP4 Video
+  - ext: mkv
+    name: Matroska Video
+  - ext: avi
+    name: AVI Video
+  - ext: webm
+    name: WebM Video

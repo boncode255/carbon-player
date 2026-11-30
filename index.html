@@ -1,13 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090b10" />
-    <title>CARBON PLAYER</title>
+    <title>CARBON PLAYER — Your Music. Your Movies. Your World.</title>
+    <meta
+      name="description"
+      content="CARBON PLAYER — Desktop-grade audio and video player with local library management, FFmpeg/FFprobe inspection, synchronized LRC lyrics, multi-track subtitles, and 10-band equalizer."
+    />
+    <meta property="og:title" content="CARBON PLAYER — Your Music. Your Movies. Your World." />
+    <meta
+      property="og:description"
+      content="Desktop-grade audio and video player with SQLite library management, synchronized lyrics, subtitles, and 10-band equalizer."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/jpeg" href="/api/local-asset/carbon_logo_blue_1796032245525.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/renderer.js"></script>
+  <body class="bg-[#08090C] text-white antialiased selection:bg-[#1677FF]/30 selection:text-white overflow-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,0 +1,8 @@
+{
+  "name": "CARBON PLAYER",
+  "description": "CARBON PLAYER — Your Music. Your Movies. Your World. A desktop-grade audio and video player with SQLite media library, FFmpeg/FFprobe inspection, synchronized lyrics, subtitles, and 10-band equalizer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
