@@ -1,0 +1,29 @@
+appId: com.carbonplayer.app
+productName: CARBON PLAYER
+artifactName: CARBON-PLAYER-${arch}.${ext}
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
+extraResources:
+  - from: resources/binaries
+    to: binaries
+    filter:
+      - "**/*"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: resources/icons/app.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  perMachine: false
+portable:
+  artifactName: CARBON-PLAYER-Portable-${arch}.${ext}
